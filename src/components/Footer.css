@@ -1,0 +1,177 @@
+/* FOOTER - MOBILE FIRST */
+
+.footer {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.footer-top {
+  padding: 50px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.footer-cta-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.footer-main {
+  padding: 40px 0;
+}
+
+.footer-logo {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.footer-logo-text {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta), var(--neon-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-logo-text span {
+  display: inline-block;
+}
+
+.footer-logo-tagline {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 8px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 14px;
+  text-indent: 8px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.footer-col-title {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 16px;
+}
+
+.footer-nav,
+.footer-contact,
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav a,
+.footer-contact a,
+.footer-contact span,
+.footer-socials a {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+}
+
+.footer-nav a:active,
+.footer-contact a:active,
+.footer-socials a:active {
+  color: var(--neon-cyan);
+}
+
+.footer-bottom {
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-copyright,
+.footer-made {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+}
+
+.footer-made {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heart {
+  color: #ff0066;
+  animation: heartbeat 1.5s ease infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.footer-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(0, 245, 255, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .footer-top { padding: 60px 0; }
+  .footer-cta { gap: 28px; }
+  .footer-cta-title { font-size: clamp(28px, 5vw, 44px); letter-spacing: -2px; }
+  .footer-main { padding: 50px 0; }
+  .footer-logo { margin-bottom: 40px; }
+  .footer-logo-text { font-size: clamp(60px, 10vw, 100px); letter-spacing: -3px; }
+  .footer-logo-tagline { font-size: 12px; letter-spacing: 12px; text-indent: 12px; margin-top: 16px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .footer-col-title { font-size: 10px; letter-spacing: 3px; margin-bottom: 20px; }
+  .footer-nav a, .footer-contact a, .footer-contact span, .footer-socials a { font-size: 15px; }
+  .footer-nav a:hover, .footer-contact a:hover, .footer-socials a:hover { color: var(--neon-cyan); transform: translateX(5px); }
+  .footer-bottom { padding: 28px 0; }
+  .footer-bottom-content { flex-direction: row; justify-content: space-between; }
+  .footer-copyright, .footer-made { font-size: 12px; }
+  .footer-gradient { width: 600px; height: 300px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .footer-top { padding: 80px 0; }
+  .footer-cta { flex-direction: row; justify-content: space-between; text-align: left; gap: 40px; }
+  .footer-cta-title { font-size: clamp(36px, 5vw, 52px); }
+  .footer-main { padding: 60px 0; }
+  .footer-logo { margin-bottom: 50px; text-align: left; }
+  .footer-logo-text { font-size: clamp(80px, 10vw, 120px); letter-spacing: -4px; }
+  .footer-logo-tagline { font-size: 13px; letter-spacing: 16px; text-indent: 16px; margin-top: 18px; }
+  .footer-grid { grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .footer-nav, .footer-contact, .footer-socials { gap: 14px; }
+  .footer-bottom { padding: 30px 0; }
+  .footer-gradient { width: 800px; height: 400px; }
+}

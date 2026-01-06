@@ -1,0 +1,246 @@
+/* CODE SIMULATOR - MOBILE FIRST */
+
+.code-simulator {
+  width: 100%;
+  max-width: 100%;
+}
+
+.code-window {
+  background: rgba(13, 17, 23, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(0, 245, 255, 0.05);
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(22, 27, 34, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+
+.code-filename {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.code-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.code-icon {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.code-body {
+  display: flex;
+  padding: 16px;
+  min-height: 200px;
+  max-height: 240px;
+  overflow: hidden;
+}
+
+.code-lines {
+  display: flex;
+  flex-direction: column;
+  padding-right: 12px;
+  margin-right: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.line-number {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: right;
+  min-width: 20px;
+}
+
+.code-content {
+  flex: 1;
+  margin: 0;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e6edf3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Syntax highlighting */
+.code-comment { color: #8b949e; font-style: italic; }
+.code-keyword { color: #ff7b72; }
+.code-variable { color: #79c0ff; }
+.code-function { color: #d2a8ff; }
+.code-string { color: #a5d6ff; }
+.code-operator { color: #ff7b72; }
+.code-bracket { color: #e6edf3; }
+.code-property { color: #7ee787; }
+.code-comma { color: #e6edf3; }
+.code-newline { color: transparent; }
+.code-type { color: #ffa657; }
+.code-module { color: #79c0ff; }
+.code-class { color: #ffa657; font-weight: 600; }
+.code-attribute { color: #d2a8ff; font-style: italic; }
+.code-number { color: #79c0ff; }
+
+.cursor-blink {
+  color: var(--neon-cyan);
+  animation: cursorBlink 1s ease-in-out infinite;
+  font-weight: 300;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.code-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(22, 27, 34, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #28c840;
+  border-radius: 50%;
+  animation: statusPulse 2s ease infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.code-info {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.lang-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lang-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.lang-dot.active {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .code-simulator {
+    max-width: 500px;
+    margin: 50px auto 0;
+  }
+
+  .code-window {
+    border-radius: 14px;
+  }
+
+  .code-header {
+    padding: 12px 16px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .code-filename {
+    font-size: 12px;
+  }
+
+  .code-body {
+    padding: 20px;
+    min-height: 220px;
+    max-height: 280px;
+  }
+
+  .line-number {
+    font-size: 12px;
+  }
+
+  .code-content {
+    font-size: 13px;
+  }
+
+  .code-footer {
+    padding: 10px 16px;
+  }
+
+  .code-status, .code-info {
+    font-size: 11px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .code-simulator {
+    max-width: 100%;
+  }
+
+  .code-window {
+    border-radius: 16px;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.5),
+      0 0 60px rgba(0, 245, 255, 0.08);
+  }
+
+  .code-body {
+    min-height: 280px;
+    max-height: 340px;
+  }
+
+  .code-content {
+    font-size: 13px;
+  }
+}

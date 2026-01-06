@@ -1,0 +1,205 @@
+/* PRELOADER - MOBILE FIRST */
+
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #000;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.preloader-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.preloader-line {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.08), transparent);
+  transform-origin: top;
+}
+
+.preloader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 0 20px;
+}
+
+.preloader-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-svg {
+  width: 160px;
+  height: 48px;
+}
+
+.preloader-tagline {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  text-indent: 6px;
+}
+
+.preloader-progress {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00f5ff, #ff00ff, #f0ff00);
+  transform-origin: left;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.progress-text {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.progress-number {
+  color: #00f5ff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: #00f5ff;
+  border-radius: 50%;
+  animation: statusPulse 1s ease infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #00f5ff; }
+  50% { opacity: 0.3; box-shadow: none; }
+}
+
+.preloader-corners {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: rgba(0, 245, 255, 0.25);
+}
+
+.corner::before { width: 100%; height: 1px; }
+.corner::after { width: 1px; height: 100%; }
+
+.corner.tl { top: 0; left: 0; }
+.corner.tl::before { top: 0; left: 0; }
+.corner.tl::after { top: 0; left: 0; }
+
+.corner.tr { top: 0; right: 0; }
+.corner.tr::before { top: 0; right: 0; }
+.corner.tr::after { top: 0; right: 0; }
+
+.corner.bl { bottom: 0; left: 0; }
+.corner.bl::before { bottom: 0; left: 0; }
+.corner.bl::after { bottom: 0; left: 0; }
+
+.corner.br { bottom: 0; right: 0; }
+.corner.br::before { bottom: 0; right: 0; }
+.corner.br::after { bottom: 0; right: 0; }
+
+.preloader-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 245, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .preloader-content { gap: 40px; }
+  .preloader-logo { gap: 14px; }
+  .logo-svg { width: 200px; height: 60px; }
+  .preloader-tagline { font-size: 11px; letter-spacing: 10px; text-indent: 10px; }
+  .preloader-progress { max-width: 320px; gap: 14px; }
+  .progress-info { font-size: 11px; letter-spacing: 3px; }
+  .preloader-status { font-size: 10px; letter-spacing: 3px; }
+  .status-dot { width: 6px; height: 6px; }
+  .preloader-corners { top: 32px; left: 32px; right: 32px; bottom: 32px; }
+  .corner { width: 32px; height: 32px; }
+  .preloader-grid { background-size: 50px 50px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .preloader-content { gap: 50px; }
+  .logo-svg { width: 260px; height: 78px; }
+  .preloader-tagline { font-size: 12px; letter-spacing: 14px; text-indent: 14px; }
+  .preloader-progress { max-width: 360px; }
+  .preloader-corners { top: 40px; left: 40px; right: 40px; bottom: 40px; }
+  .corner { width: 40px; height: 40px; }
+}

@@ -1,0 +1,353 @@
+/* ═══════════════════════════════════════════════════════════════
+   SHOWCASE - MOBILE FIRST
+   ═══════════════════════════════════════════════════════════════ */
+
+.showcase {
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.showcase-header {
+  padding: 0 20px;
+  margin-bottom: 32px;
+}
+
+.showcase-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 16px;
+}
+
+.showcase-title {
+  display: flex;
+  flex-direction: column;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  overflow: hidden;
+}
+
+.showcase-title span {
+  display: block;
+}
+
+.showcase-track {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.showcase-track::-webkit-scrollbar {
+  display: none;
+}
+
+.showcase-track.dragging {
+  cursor: grabbing;
+}
+
+.showcase-track.dragging .card-link {
+  pointer-events: none;
+}
+
+a.showcase-card {
+  width: 280px;
+  min-width: 280px;
+  height: 360px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+a.showcase-card:active {
+  transform: scale(0.98);
+}
+
+.card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: inherit;
+  transition: all 0.5s ease;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-num {
+  font-size: 60px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  line-height: 1;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  transition: all 0.5s ease;
+}
+
+.card-info {
+  margin-top: auto;
+}
+
+.card-category {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.card-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent);
+  transition: gap 0.3s ease;
+}
+
+.card-glow {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: var(--accent);
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.showcase-progress {
+  margin: 32px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 25%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  border-radius: inherit;
+  transition: transform 0.3s ease;
+}
+
+.progress-text {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLET (min-width: 768px)
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  .showcase {
+    padding: 80px 0;
+  }
+
+  .showcase-header {
+    padding: 0 40px;
+    margin-bottom: 40px;
+  }
+
+  .showcase-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .showcase-title {
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: -2px;
+  }
+
+  .showcase-track {
+    gap: 20px;
+    padding: 20px 40px;
+  }
+
+  .showcase-card {
+    width: 320px;
+    min-width: 320px;
+    height: 420px;
+  }
+
+  .showcase-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .showcase-card:hover .card-bg {
+    border-color: var(--accent);
+  }
+
+  .showcase-card:hover .card-title {
+    color: var(--accent);
+  }
+
+  .showcase-card:hover .card-glow {
+    opacity: 0.25;
+  }
+
+  .card-content {
+    padding: 28px;
+  }
+
+  .card-num {
+    font-size: 70px;
+  }
+
+  .card-category {
+    font-size: 10px;
+    padding: 7px 14px;
+  }
+
+  .card-title {
+    font-size: 26px;
+  }
+
+  .card-description {
+    font-size: 14px;
+  }
+
+  .showcase-progress {
+    margin: 40px 40px 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .progress-track {
+    flex: 1;
+  }
+
+  .progress-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DESKTOP (min-width: 1024px)
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  .showcase-header {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 60px;
+  }
+
+  .showcase-title {
+    font-size: clamp(40px, 5vw, 56px);
+  }
+
+  .showcase-track {
+    gap: 24px;
+    padding: 20px 60px;
+  }
+
+  .showcase-card {
+    width: 360px;
+    min-width: 360px;
+    height: 460px;
+    border-radius: 20px;
+  }
+
+  .showcase-card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+  }
+
+  .showcase-card:hover .card-num {
+    transform: translateY(-10px);
+    opacity: 0.12;
+  }
+
+  .showcase-card:hover .card-category {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+  }
+
+  .card-content {
+    padding: 32px;
+  }
+
+  .card-num {
+    font-size: 80px;
+    right: 28px;
+  }
+
+  .card-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card-description {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .card-link:hover {
+    gap: 16px;
+  }
+
+  .showcase-progress {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 0 60px;
+  }
+}
